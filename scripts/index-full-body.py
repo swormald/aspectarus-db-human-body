@@ -20,7 +20,7 @@ existing = json.loads(index.read_text())
 known = {part["node"] for part in existing}
 meshes = [node for node in model["nodes"] if "mesh" in node]
 labels = Counter(node.get("extras", {}).get("label", "").strip().lower() for node in meshes)
-root_url = "https://swormald.github.io/aspectaris-3d-human-body/full-body/"
+root_url = "https://swormald.github.io/aspectarus-3d-human-body/full-body/"
 
 for mesh in meshes:
     name = mesh["name"]
