@@ -28,3 +28,7 @@ Both atlas models are by the Human Reference Atlas / HuBMAP, are used unchanged 
 - [3D Reference Organ for United Male, v1.10](https://lod.humanatlas.io/ref-organ/united-male/v1.10/)
 
 Part of [Aspectarus](https://github.com/swormald/aspectarus).
+
+## License
+
+[CC BY-SA 4.0](LICENSE). A repo that copies this data must use the same license. Third-party material keeps its own license, as listed above.
