@@ -1,4 +1,5 @@
 {
+  "$schema": "https://swormald.github.io/aspectarus/schema/v1/manifest.schema.json",
   "schemaVersion": 1,
   "id": "88976094-5a71-5eff-a1c4-ddbb79bc2106",
   "repoType": "object-3d",
@@ -7,5 +8,5 @@
     "model": "assets/body.glb",
     "parts": "assets/parts.json"
   },
-  "format": "glb-parts-v1"
+  "format": "aspectarus.glb-parts.v1"
 }

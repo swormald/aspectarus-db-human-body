@@ -1,9 +1,10 @@
 {
+  "$schema": "https://swormald.github.io/aspectarus/schema/v1/manifest.schema.json",
   "schemaVersion": 1,
   "id": "cc489c6e-a861-5128-bdbd-99769de8d7df",
   "repoType": "object-3d",
-  "name": "Human heart \u00b7 Human Reference Atlas",
-  "format": "glb-parts-v1",
+  "name": "Human heart · Human Reference Atlas",
+  "format": "aspectarus.glb-parts.v1",
   "entrypoints": {
     "model": "https://cdn.humanatlas.io/digital-objects/ref-organ/heart-female/v1.3/assets/3d-vh-f-heart.glb",
     "parts": "parts.json",

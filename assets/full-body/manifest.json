@@ -1,9 +1,10 @@
 {
+  "$schema": "https://swormald.github.io/aspectarus/schema/v1/manifest.schema.json",
   "schemaVersion": 1,
   "id": "d0496fa2-99a3-5235-840a-8d5760f5f064",
   "repoType": "object-3d",
-  "name": "Full human body \u00b7 Human Reference Atlas",
-  "format": "glb-parts-v1",
+  "name": "Full human body · Human Reference Atlas",
+  "format": "aspectarus.glb-parts.v1",
   "entrypoints": {
     "model": "https://cdn.humanatlas.io/digital-objects/ref-organ/united-male/v1.10/assets/3d-vh-m-united.glb",
     "parts": "parts.json",
