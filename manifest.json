@@ -2,11 +2,12 @@
   "$schema": "https://swormald.github.io/aspectarus/schema/v1/manifest.schema.json",
   "schemaVersion": 1,
   "id": "88976094-5a71-5eff-a1c4-ddbb79bc2106",
-  "repoType": "object-3d",
   "name": "Human body model",
-  "entrypoints": {
-    "model": "assets/body.glb",
-    "parts": "assets/parts.json"
-  },
-  "format": "aspectarus.glb-parts.v1"
+  "description": "A simple body, a heart and a full body as GLB models with selectable parts.",
+  "db": {
+    "records": "db/records.json",
+    "provides": {
+      "aspectarus.glb-model.v1": "db/schemas/glb-model.v1.schema.json"
+    }
+  }
 }

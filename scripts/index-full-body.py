@@ -1,4 +1,4 @@
-"""Extend the full-body index from the pinned Human Reference Atlas GLB."""
+"""Add missing parts to the full body record from the pinned Human Reference Atlas GLB."""
 from collections import Counter
 import json
 from pathlib import Path
@@ -8,7 +8,8 @@ import sys
 from uuid import NAMESPACE_URL, uuid5
 
 root = Path(__file__).resolve().parents[1]
-index = root / "assets/full-body/parts.json"
+records_file = root / "db/records.json"
+full_body_id = "d0496fa2-99a3-5235-840a-8d5760f5f064"
 
 with Path(sys.argv[1]).open("rb") as glb:
     magic, version, _, size, chunk = struct.unpack("<4sIII4s", glb.read(20))
@@ -16,11 +17,12 @@ with Path(sys.argv[1]).open("rb") as glb:
         raise ValueError("Expected a GLB 2 file")
     model = json.loads(glb.read(size))
 
-existing = json.loads(index.read_text())
+records = json.loads(records_file.read_text())
+existing = next(record for record in records if record["id"] == full_body_id)["parts"]
 known = {part["node"] for part in existing}
 meshes = [node for node in model["nodes"] if "mesh" in node]
 labels = Counter(node.get("extras", {}).get("label", "").strip().lower() for node in meshes)
-root_url = "https://swormald.github.io/aspectarus-3d-human-body/full-body/"
+root_url = "https://swormald.github.io/aspectarus-db-human-body/full-body/"
 
 for mesh in meshes:
     name = mesh["name"]
@@ -41,5 +43,5 @@ for mesh in meshes:
     known.add(name)
 
 assert len({part["id"] for part in existing}) == len(existing)
-index.write_text(json.dumps(existing, indent=2, ensure_ascii=False) + "\n")
+records_file.write_text(json.dumps(records, indent=2, ensure_ascii=False) + "\n")
 print(f"Indexed {len(existing)} selectable structures.")

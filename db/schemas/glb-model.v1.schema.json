@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "aspectarus.glb-model.v1",
+  "description": "One 3D model and its selectable parts.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "model",
+    "parts"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/uuid",
+      "description": "Permanent id of the model."
+    },
+    "name": {
+      "$ref": "#/$defs/text",
+      "description": "Name of the model."
+    },
+    "model": {
+      "$ref": "#/$defs/text",
+      "description": "A self-contained GLB 2 file: a path relative to the records file, or a URL."
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Size of the GLB file."
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of the GLB file."
+    },
+    "source": {
+      "type": "object",
+      "description": "Where the model comes from and how it may be used.",
+      "required": [
+        "title",
+        "creator",
+        "url",
+        "license"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/text",
+          "description": "Title of the original work."
+        },
+        "creator": {
+          "$ref": "#/$defs/text",
+          "description": "Who to credit."
+        },
+        "version": {
+          "$ref": "#/$defs/text",
+          "description": "Version of the original work."
+        },
+        "url": {
+          "$ref": "#/$defs/webUrl",
+          "description": "Home page of the source."
+        },
+        "release": {
+          "$ref": "#/$defs/webUrl",
+          "description": "Page of this exact release."
+        },
+        "license": {
+          "$ref": "#/$defs/text",
+          "description": "Licence, as an SPDX id where there is one."
+        },
+        "licenseUrl": {
+          "$ref": "#/$defs/webUrl",
+          "description": "Text of the licence."
+        },
+        "modified": {
+          "type": "boolean",
+          "description": "Whether the GLB differs from the original."
+        }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "description": "The parts a user can select.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "node"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/uuid",
+            "description": "Permanent id of the part."
+          },
+          "label": {
+            "$ref": "#/$defs/text",
+            "description": "Name to show."
+          },
+          "node": {
+            "$ref": "#/$defs/text",
+            "description": "Name of the part's node in the GLB."
+          },
+          "anatomyId": {
+            "$ref": "#/$defs/text",
+            "description": "Anatomy ontology id, such as UBERON:0002097."
+          },
+          "pickThrough": {
+            "type": "boolean",
+            "description": "Whether clicks pass through to the parts behind."
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "webUrl": {
+      "type": "string",
+      "pattern": "^https?://[^\\s]+$"
+    },
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+    }
+  }
+}
