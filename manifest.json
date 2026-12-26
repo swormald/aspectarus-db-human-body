@@ -8,6 +8,17 @@
     "records": "db/records.json",
     "provides": {
       "aspectarus.glb-model.v1": "db/schemas/glb-model.v1.schema.json"
+    },
+    "note": ["source.creator"],
+    "details": {
+      "source.title": "Source",
+      "source.creator": "Creator",
+      "source.version": "Version",
+      "source.url": "Website",
+      "source.release": "Release",
+      "source.license": "License",
+      "source.licenseUrl": "License terms",
+      "source.modified": "Modified"
     }
   }
 }
